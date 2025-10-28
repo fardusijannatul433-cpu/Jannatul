@@ -58,6 +58,11 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-sidebar-border text-center text-sm text-sidebar-foreground/70">
           <p>&copy; {new Date().getFullYear()} Arcane Arc Program. All rights reserved.</p>
+          <p className="mt-2">
+            <Link href="/admin/login" className="text-sidebar-foreground/50 hover:text-primary transition-colors text-xs" data-testid="link-admin-login">
+              Admin Access
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

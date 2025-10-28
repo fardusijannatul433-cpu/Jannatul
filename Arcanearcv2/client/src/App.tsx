@@ -23,6 +23,7 @@ import AdminUsers from "@/pages/AdminUsers";
 import AdminChallenges from "@/pages/AdminChallenges";
 import AdminAnnouncements from "@/pages/AdminAnnouncements";
 import AdminResources from "@/pages/AdminResources";
+import AdminLogin from "@/pages/AdminLogin";
 
 function PublicRouter() {
   return (
@@ -32,6 +33,7 @@ function PublicRouter() {
       <Route path="/program" component={Program} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
+      <Route path="/admin/login" component={AdminLogin} />
       <Route component={NotFound} />
     </Switch>
   );
