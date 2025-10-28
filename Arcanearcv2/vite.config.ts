@@ -32,6 +32,14 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
+    host: "0.0.0.0",
+    allowedHosts: [
+      ".replit.dev",
+      ".repl.co",
+    ],
+    hmr: {
+      clientPort: 443,
+    },
     fs: {
       strict: true,
       deny: ["**/.*"],
