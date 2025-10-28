@@ -33,7 +33,6 @@ function PublicRouter() {
       <Route path="/program" component={Program} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
-      <Route path="/admin/login" component={AdminLogin} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -141,6 +140,7 @@ export default function App() {
       <TooltipProvider>
         <Toaster />
         <Switch>
+          <Route path="/admin/login" component={AdminLogin} />
           <Route path="/dashboard" nest>
             {() => <DashboardRouter />}
           </Route>
