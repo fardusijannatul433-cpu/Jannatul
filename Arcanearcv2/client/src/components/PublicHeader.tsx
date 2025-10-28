@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle";
-import { Menu, X, Snowflake } from "lucide-react";
+import { Menu, X, Snowflake, Shield } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export function PublicHeader() {
@@ -60,6 +60,14 @@ export function PublicHeader() {
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggle />
+            <Link href="/admin/login">
+              <Button variant="outline" data-testid="button-admin-login" className="hover-elevate active-elevate-2 border-amber-500/50 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 hover:border-amber-500" asChild>
+                <span className="flex items-center gap-2">
+                  <Shield className="h-4 w-4" />
+                  Admin
+                </span>
+              </Button>
+            </Link>
             <Link href="/login">
               <Button variant="ghost" data-testid="button-login" className="hover-elevate active-elevate-2" asChild>
                 <span>Login</span>
@@ -108,6 +116,12 @@ export function PublicHeader() {
               </Link>
             ))}
             <div className="pt-2 border-t border-border space-y-2">
+              <Link href="/admin/login" onClick={() => setMobileMenuOpen(false)} className="block">
+                <Button variant="outline" className="w-full hover-elevate active-elevate-2 border-amber-500/50 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 hover:border-amber-500" data-testid="button-mobile-admin-login">
+                  <Shield className="h-4 w-4 mr-2" />
+                  Admin Login
+                </Button>
+              </Link>
               <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block">
                 <Button variant="ghost" className="w-full hover-elevate active-elevate-2" data-testid="button-mobile-login">
                   Login

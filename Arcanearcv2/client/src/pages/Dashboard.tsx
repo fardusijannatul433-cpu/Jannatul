@@ -14,6 +14,8 @@ import {
   Calendar,
   CheckCircle2,
   ArrowRight,
+  Clock,
+  Star,
 } from "lucide-react";
 import { User, Week, Journal, UserChallenge, Challenge, Announcement } from "@shared/schema";
 
@@ -52,6 +54,27 @@ export default function Dashboard() {
     (new Date().getTime() - new Date(user?.createdAt || Date.now()).getTime()) / (1000 * 60 * 60 * 24)
   );
 
+  const getMotivationalMessage = () => {
+    const streak = user?.streak || 0;
+    const weekNumber = user?.currentWeek || 1;
+    
+    if (streak >= 30) {
+      return "🔥 Incredible dedication! You're on fire!";
+    } else if (streak >= 14) {
+      return "💪 Two weeks strong! You're building powerful habits!";
+    } else if (streak >= 7) {
+      return "⭐ One week streak! You're on the right path!";
+    } else if (weekNumber >= 6) {
+      return "🎯 You're in the final stretch! Keep pushing forward!";
+    } else if (weekNumber >= 4) {
+      return "🌟 Halfway through your transformation journey!";
+    } else if (data.todayJournal) {
+      return "✨ Great job journaling today! Keep the momentum going!";
+    } else {
+      return "🚀 Ready to make today count? Let's do this!";
+    }
+  };
+
   return (
     <div className="p-6 md:p-8 space-y-8">
       {/* Welcome Header */}
@@ -59,8 +82,11 @@ export default function Dashboard() {
         <h1 className="text-3xl md:text-4xl font-bold mb-2" data-testid="text-dashboard-welcome">
           Welcome back, {user?.fullName.split(" ")[0]}! 🌟
         </h1>
-        <p className="text-lg text-muted-foreground">
+        <p className="text-lg text-muted-foreground mb-1">
           Day {daysInProgram} of your Arcane Arc journey
+        </p>
+        <p className="text-md font-medium text-primary" data-testid="text-motivational-message">
+          {getMotivationalMessage()}
         </p>
       </div>
 
@@ -124,6 +150,87 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Weekly Challenge Progress */}
+      {data.activeChallenges.length > 0 && (
+        <Card className="shadow-md" data-testid="card-weekly-challenges">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-chart-3" />
+              Weekly Challenge Progress
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {data.activeChallenges.slice(0, 3).map((userChallenge) => {
+                const completionPercentage = userChallenge.completed ? 100 : 0;
+                return (
+                  <div key={userChallenge.id} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">{userChallenge.challenge.title}</span>
+                      {userChallenge.completed ? (
+                        <CheckCircle2 className="h-4 w-4 text-primary" />
+                      ) : (
+                        <span className="text-xs text-muted-foreground">In Progress</span>
+                      )}
+                    </div>
+                    <Progress value={completionPercentage} className="h-2" />
+                    <p className="text-xs text-muted-foreground line-clamp-2">
+                      {userChallenge.challenge.description}
+                    </p>
+                  </div>
+                );
+              })}
+              {data.activeChallenges.length > 3 && (
+                <Link href="/dashboard/challenges">
+                  <Button variant="outline" className="w-full mt-2 hover-elevate active-elevate-2" size="sm">
+                    View All Challenges ({data.activeChallenges.length})
+                  </Button>
+                </Link>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Recent Journal Entries */}
+      {data.recentJournals.length > 0 && (
+        <Card className="shadow-md" data-testid="card-recent-journals">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Clock className="h-5 w-5 text-chart-2" />
+              Recent Reflections
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {data.recentJournals.slice(0, 3).map((journal) => {
+                const preview = journal.achievement || journal.gratitude || journal.challenge || journal.mood || "No content";
+                return (
+                  <div key={journal.id} className="border-l-2 border-primary/50 pl-4 py-2">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs text-muted-foreground">
+                        {new Date(journal.createdAt).toLocaleDateString('en-US', { 
+                          month: 'short', 
+                          day: 'numeric',
+                          year: 'numeric'
+                        })}
+                      </span>
+                      <Star className="h-3 w-3 text-amber-500" />
+                    </div>
+                    <p className="text-sm line-clamp-2">{preview}</p>
+                  </div>
+                );
+              })}
+              <Link href="/dashboard/journal">
+                <Button variant="outline" className="w-full mt-2 hover-elevate active-elevate-2" size="sm">
+                  View All Entries
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
